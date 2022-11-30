@@ -49,6 +49,10 @@ The first section of the file will allow the definition of certain parameters co
 
 What follow are one or more SQL queries. Each SQL query must conform to the following requirements:
 Each query must have either:
-1. All of the selected columns corresponding to each of the target table columns in the appropriate order and cast to the appropriate type. (not sure about that casting thing yet....)
+1. All of the selected columns corresponding to each of the target table columns in the appropriate order and cast to the appropriate type. Schema optional. 
 - OR -
-2. All columns aliased using "AS" with the appropriate target column name from the target table. Columns can be in any order, and columns may be omitted. Unsure yet about types. 
+2. All columns aliased using "AS" with the appropriate target column name from the target table. Columns can be in any order, and columns may be omitted. Unsure yet about types. Schema required.
+
+So in essence, the user writes the query according to these restrictions. Then, combined with the schema files, we can determine exactly which transformation rules are being applied table wide and to individual columns. This is key for field-level data lineage.
+
+
