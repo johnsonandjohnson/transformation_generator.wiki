@@ -21,7 +21,7 @@ The demo database should meet the following requirements:
 
 5. An available schema. We want to know the types of fields, and other key attributes. 
 
-## Demo database - next steps
+## Demo project - next steps
 
 Once we have our demo database table definitions and sample data, we can create the demo project.
 
@@ -31,3 +31,24 @@ For this we will need to do the following:
 2. Once we have our business requirements, we can create "data mapping" files to represent the transformations. The current format for this is a painful CSV format. Rather than using our ugly CSV mapping file format, I was thinking of creating a new format. Regardless of format, the data mapping files need to have the transformation rules encoded. I can help with this.
 
 3. Transformation Generator requires project-level configuration files, as well as data-mapping level configuration files. Initially, we need to create these configuration files.... Also an ugly CSV format. However, I would also like to modify Transformation Generator so it no longer requires these files. If we can do this, the demo project will only require data mapping files and not the various other levels of configuration.
+
+# File formats
+## New, simplified "data mapping" file format
+
+Currently, data mapping files are incredibly ugly CSV. You can go into the Resources directory of the test folder and see for yourself. 
+### Current Data Mapping format
+1. A single data mapping file describes the transformations to a single target table. Each data mapping file corresponds to one query.
+2. A data mapping file has one row per field in the "target table." Fields which have no mappings and are not required can be omitted.
+3. Each row in a data mapping has a single transformation expression. A transformation expression is a SQL query describing how to produce just that one single filed.
+4. Multiple data mapping files can exist for the same target table. These will each generate a separate query. 
+5. Lots of extra rows and columns and stuff. Does include provisions for things like comments.
+
+## New, simplified "configuration" file format
+I have an idea for a new text file format.
+The first section of the file will allow the definition of certain parameters corresponding to the data mapping. E.g., target table name. 
+
+What follow are one or more SQL queries. Each SQL query must conform to the following requirements:
+Each query must have either:
+1. All of the selected columns corresponding to each of the target table columns in the appropriate order and cast to the appropriate type. (not sure about that casting thing yet....)
+- OR -
+2. All columns aliased using "AS" with the appropriate target column name from the target table. Columns can be in any order, and columns may be omitted. Unsure yet about types. 
